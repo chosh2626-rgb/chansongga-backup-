@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; background: linear-gradient(135deg,#3b1d6e,#6a3fb5); color: #fff; min-height: 100vh; }
+.screen { display: none; padding: 24px; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.screen.active { display: flex; }
+h1 { font-size: 3rem; margin: .2em 0; } h2 { font-size: 2rem; margin: .3em 0; }
+.btn { border: 0; border-radius: 14px; padding: 18px 36px; font-size: 1.6rem; font-weight: 700; cursor: pointer; background: #ffd23f; color: #3b1d6e; box-shadow: 0 5px 0 #c99a00; margin: 8px; }
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c99a00; }
+.btn.sub { background: #fff; color: #3b1d6e; box-shadow: 0 5px 0 #bbb; font-size: 1.2rem; padding: 12px 24px; }
+.card { background: rgba(255,255,255,.12); border-radius: 20px; padding: 20px; }
+.lobby { display: flex; gap: 30px; align-items: flex-start; width: 100%; max-width: 1300px; }
+.lobby .qr img { width: 340px; height: 340px; background: #fff; border-radius: 16px; padding: 10px; }
+.code { font-size: 3rem; font-weight: 800; letter-spacing: .2em; color: #ffd23f; }
+.groups { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
+.group h3 { margin: 0 0 8px; color: #ffd23f; } .chip { display: inline-block; background: #fff; color: #3b1d6e; border-radius: 99px; padding: 4px 12px; margin: 3px; font-weight: 700; }
+.chip.off { opacity: .4; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 1200px; margin-top: 20px; }
+.opt { border-radius: 16px; padding: 28px 20px; font-size: 2rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 14px; border: 0; text-align: left; }
+.opt .shape { font-size: 2.4rem; } .opt .cnt { margin-left: auto; font-size: 1.5rem; opacity: .9; }
+.c0 { background: #e21b3c; } .c1 { background: #1368ce; } .c2 { background: #d89e00; } .c3 { background: #26890c; }
+.opt.dim { opacity: .25; } .opt.right { outline: 6px solid #fff; transform: scale(1.03); }
+.top { display: flex; justify-content: space-between; width: 100%; max-width: 1200px; align-items: center; font-size: 1.4rem; }
+.timer { width: 110px; height: 110px; border-radius: 50%; background: #fff; color: #3b1d6e; font-size: 3rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.note { font-size: 6rem; animation: bob 1s infinite alternate; } @keyframes bob { to { transform: translateY(-14px); } }
+.winner { font-size: 4.5rem; font-weight: 900; color: #ffd23f; text-shadow: 0 4px 0 rgba(0,0,0,.3); margin: 10px 0; animation: pop .5s; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.answer { font-size: 2.2rem; background: #fff; color: #3b1d6e; padding: 10px 26px; border-radius: 14px; font-weight: 800; }
+.cols { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+.list { text-align: left; font-size: 1.4rem; min-width: 320px; } .list ol { margin: 0; padding-left: 1.4em; } .list li { margin: 4px 0; }
+.podium { display: flex; align-items: flex-end; gap: 16px; margin: 20px 0; }
+.podium div { background: #fff; color: #3b1d6e; border-radius: 14px 14px 0 0; width: 220px; padding: 14px; font-weight: 800; font-size: 1.5rem; }
+.muted { opacity: .8; } input[type=number] { font-size: 1.4rem; width: 90px; padding: 8px; border-radius: 10px; border: 0; text-align: center; }
+
+/* 참가자(휴대폰) */
+.phone .screen { padding: 16px; }
+.phone input[type=text] { font-size: 1.6rem; padding: 14px; border-radius: 12px; border: 0; width: 100%; max-width: 380px; text-align: center; }
+.ages { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 380px; margin: 14px 0; }
+.age { font-size: 1.4rem; padding: 16px 6px; border-radius: 12px; border: 3px solid #fff; background: transparent; color: #fff; font-weight: 700; }
+.age.sel { background: #ffd23f; color: #3b1d6e; border-color: #ffd23f; }
+.pad { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; width: 100%; height: 72vh; }
+.pad .opt { font-size: 1.3rem; flex-direction: column; justify-content: center; text-align: center; padding: 10px; }
+.big { font-size: 5rem; } .err { color: #ffb3b3; font-size: 1.2rem; min-height: 1.5em; }

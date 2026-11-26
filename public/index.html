@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>찬송가 첫 소절 퀴즈</title><link rel="stylesheet" href="style.css">
+</head><body>
+<section id="s-start" class="screen active">
+  <div class="note">🎵</div>
+  <h1>찬송가 첫 소절 퀴즈</h1>
+  <p class="muted" style="font-size:1.4rem">첫 소절을 듣고, 가장 빨리 맞히는 사람은 누구?</p>
+  <button class="btn" id="btn-create">방 만들기</button>
+</section>
+
+<section id="s-lobby" class="screen">
+  <h2>휴대폰으로 QR을 찍어 들어오세요!</h2>
+  <div class="lobby">
+    <div class="card qr"><img id="qr" alt="QR"><div class="code" id="code"></div><div class="muted" id="joinurl" style="word-break:break-all"></div></div>
+    <div style="flex:1">
+      <div class="card"><b id="pcount">참가자 0명</b></div>
+      <div class="groups" id="groups" style="margin-top:12px"></div>
+      <div style="margin-top:20px;font-size:1.3rem">문제 수 <input type="number" id="qcount" min="1" value="10"> 개
+        <button class="btn" id="btn-start">게임 시작 ▶</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="s-question" class="screen">
+  <div class="top"><div id="qnum">1 / 10</div><div class="timer" id="timer">20</div><div id="acount">0명 답함</div></div>
+  <div class="note">🎶</div>
+  <h2>이 찬송가의 제목은?</h2>
+  <div><button class="btn sub" id="btn-replay">🔁 다시 듣기</button><button class="btn sub" id="btn-skip">정답 공개</button></div>
+  <div class="options" id="options"></div>
+</section>
+
+<section id="s-reveal" class="screen">
+  <div class="answer" id="answer"></div>
+  <div style="font-size:1.6rem;margin-top:16px">⚡ 가장 빨리 맞힌 사람 ⚡</div>
+  <div class="winner" id="winner"></div>
+  <div class="cols">
+    <div class="card list"><b>빠른 정답 TOP 5</b><ol id="fastest"></ol></div>
+    <div class="card list"><b>나이대별 1등</b><ul id="byage" style="padding-left:1.2em;margin:0"></ul></div>
+    <div class="card list"><b>전체 순위</b><ol id="board"></ol></div>
+  </div>
+  <button class="btn" id="btn-next">다음 문제 ▶</button>
+</section>
+
+<section id="s-over" class="screen">
+  <h1>🏆 최종 결과 🏆</h1>
+  <div class="podium" id="podium"></div>
+  <div class="card list"><ol id="final"></ol></div>
+  <button class="btn" id="btn-again">다시 하기</button>
+</section>
+
+<script src="config.js"></script>
+<script>document.write(`<script src="${window.SERVER_URL || ""}/socket.io/socket.io.js"><\/script>`)</script>
+<script src="synth.js"></script>
+<script src="host.js"></script>
+</body></html>

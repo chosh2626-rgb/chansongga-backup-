@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>찬송가 퀴즈 참가</title><link rel="stylesheet" href="style.css">
+</head><body class="phone">
+<section id="s-join" class="screen active">
+  <h2>🎵 찬송가 퀴즈 참가</h2>
+  <input type="text" id="name" placeholder="이름을 입력하세요" maxlength="12">
+  <div style="margin-top:14px;font-size:1.3rem">나이대를 선택하세요</div>
+  <div class="ages" id="ages"></div>
+  <div class="err" id="err"></div>
+  <button class="btn" id="btn-join">입장하기</button>
+</section>
+<section id="s-wait" class="screen">
+  <div class="big">🙏</div><h2 id="hello"></h2><p style="font-size:1.4rem">큰 화면을 보며 잠시 기다려 주세요</p>
+</section>
+<section id="s-play" class="screen">
+  <div id="pq" style="font-size:1.2rem;margin-bottom:8px"></div>
+  <div class="pad" id="pad"></div>
+</section>
+<section id="s-sent" class="screen"><div class="big">⏳</div><h2>답을 보냈어요!</h2><p style="font-size:1.3rem">정답 발표를 기다려요</p></section>
+<section id="s-result" class="screen"><div class="big" id="r-icon"></div><h2 id="r-title"></h2><p id="r-ans" style="font-size:1.3rem"></p><p id="r-score" style="font-size:1.5rem"></p></section>
+<section id="s-over" class="screen"><div class="big">🏆</div><h2>게임 끝!</h2><p id="o-text" style="font-size:1.5rem"></p></section>
+
+<script src="config.js"></script>
+<script>document.write(`<script src="${window.SERVER_URL || ""}/socket.io/socket.io.js"><\/script>`)</script>
+<script>
+const AGES = ["30대 미만", "40대", "50대", "60대", "70대", "80대 이상"];
+const SHAPES = ["▲", "◆", "●", "■"];
+const socket = io(window.SERVER_URL || undefined);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const room = new URLSearchParams(location.search).get("room");
+let age = localStorage.getItem("hq-age"), joined = false, myScore = 0;
+$("name").value = localStorage.getItem("hq-name") || "";
+function show(id) { document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id)); }
+
+$("ages").innerHTML = AGES.map((a) => `<button class="age ${a === age ? "sel" : ""}" data-a="${a}">${a}</button>`).join("");
+$("ages").onclick = (e) => { const b = e.target.closest(".age"); if (!b) return; age = b.dataset.a; document.querySelectorAll(".age").forEach((x) => x.classList.toggle("sel", x === b)); };
+if (!room) $("err").textContent = "방 번호가 없어요. 큰 화면의 QR을 찍어 주세요.";
+
+function join() {
+  const name = $("name").value.trim();
+  socket.emit("player:join", { code: room, name, age }, (r) => {
+    if (!r.ok) { $("err").textContent = r.error; joined = false; show("s-join"); return; }
+    joined = true; myScore = r.score;
+    localStorage.setItem("hq-name", name); localStorage.setItem("hq-age", age);
+    $("hello").textContent = `${name}님 환영합니다!`;
+    if (r.state !== "question") show("s-wait");
+  });
+}
+$("btn-join").onclick = join;
+socket.on("connect", () => { if (joined) join(); }); // 재접속 시 자동 재입장
+
+socket.on("question", (q) => {
+  if (!joined) return;
+  $("pq").textContent = `${q.index + 1} / ${q.total} 번째 문제`;
+  $("pad").innerHTML = q.options.map((o, i) => `<button class="opt c${i}" data-i="${i}"><span class="shape">${SHAPES[i]}</span>${esc(o)}</button>`).join("");
+  $("pad").onclick = (e) => {
+    const b = e.target.closest(".opt"); if (!b) return;
+    $("pad").onclick = null;
+    socket.emit("player:answer", { index: q.index, choice: Number(b.dataset.i) }, () => show("s-sent"));
+  };
+  show("s-play");
+});
+socket.on("reveal", (r) => {
+  myScore = r.score;
+  $("r-icon").textContent = r.first ? "🥇" : r.right ? "⭕" : "❌";
+  $("r-title").textContent = r.first ? "가장 빨리 맞혔어요!" : r.right ? `정답! +${r.points}점` : r.answered ? "아쉬워요!" : "시간 초과!";
+  $("r-ans").textContent = "정답: " + r.answer;
+  $("r-score").textContent = `내 점수 ${r.score}점 · 현재 ${r.rank}등`;
+  show("s-result");
+});
+socket.on("game:over", ({ leaderboard }) => {
+  $("o-text").innerHTML = `내 점수 <b>${myScore}점</b><br><br>` + leaderboard.map((p, i) => `${["🥇", "🥈", "🥉"][i]} ${esc(p.name)} ${p.score}점`).join("<br>");
+  show("s-over");
+});
+socket.on("lobby", () => show("s-wait"));
+</script>
+</body></html>
