@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>찬송가 첫 소절 퀴즈</title><link rel="stylesheet" href="style.css">
 </head><body>
+<div id="errbar" class="errbar"></div>
 <section id="s-start" class="screen active">
   <div class="note">🎵</div>
   <h1>찬송가 첫 소절 퀴즈</h1>
@@ -25,8 +26,8 @@
 
 <section id="s-question" class="screen">
   <div class="top"><div id="qnum">1 / 10</div><div class="timer" id="timer">20</div><div id="acount">0명 답함</div></div>
-  <div class="note">🎶</div>
-  <h2>이 찬송가의 제목은?</h2>
+  <div class="note" id="qnote">🎶</div>
+  <h2 id="qtitle">이 찬송가의 제목은?</h2>
   <div><button class="btn sub" id="btn-replay">🔁 다시 듣기</button><button class="btn sub" id="btn-skip">정답 공개</button></div>
   <div class="options" id="options"></div>
 </section>
@@ -51,7 +52,7 @@
 </section>
 
 <script src="config.js"></script>
-<script>document.write(`<script src="${window.SERVER_URL || ""}/socket.io/socket.io.js"><\/script>`)</script>
+<script src="api.js"></script>
 <script src="synth.js"></script>
 <script src="host.js"></script>
 </body></html>

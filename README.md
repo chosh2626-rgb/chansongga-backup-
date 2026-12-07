@@ -12,18 +12,31 @@
 
 점수: 정답 500점 + 빠르기 보너스(최대 500점) + 1등 보너스 200점
 
-## 배포 (Render — 권장)
-실시간 통신(WebSocket)이 필요하므로 **Render** 에서 서버를 실행합니다.
-1. https://render.com → New → **Blueprint** (또는 Web Service) → 이 GitHub 저장소 선택
-2. Build: `npm install`, Start: `npm start` (render.yaml 에 이미 설정됨)
-3. 배포된 주소(예: `https://hymn-quiz.onrender.com`)를 큰 화면에서 열면 끝
+## Vercel 배포 (권장)
+화면(`public/`)과 게임 서버(`api/`)가 모두 Vercel 한 곳에서 돌아갑니다.
+게임 상태는 무료 **Upstash Redis**에 저장합니다. 처음 한 번만 연결하면 됩니다.
 
-> 무료 플랜은 15분 동안 접속이 없으면 잠들어서, 처음 열 때 30초~1분 걸릴 수 있습니다. 행사 전에 미리 한 번 열어 두세요.
+1. https://vercel.com 로그인 → **Add New… → Project** → GitHub 저장소 `chansongga-backup-` **Import** → **Deploy**
+   (설정은 그대로 두세요. `vercel.json`이 알아서 맞춰 줍니다)
+2. 만들어진 프로젝트 → **Storage** 탭 → **Upstash** (Redis) → **Create** → 무료(Free) 플랜 선택 → 이 프로젝트에 **Connect**
+3. **Deployments** 탭 → 가장 최근 배포의 ⋯ → **Redeploy** (환경변수가 적용되도록)
+4. `https://프로젝트이름.vercel.app` 을 큰 화면에서 열면 끝!
 
-## Vercel 에 화면만 올리기 (선택)
-Vercel은 실시간 서버를 계속 켜 둘 수 없어서 **게임 서버는 Render**에 두고, 화면만 Vercel에 올릴 수 있습니다.
-1. `public/config.js` 의 `window.SERVER_URL` 에 Render 주소를 넣고 커밋
-2. https://vercel.com → Add New Project → 이 저장소 Import (vercel.json 이 `public` 폴더를 배포)
+> Redis 연결을 빼먹으면 큰 화면 위쪽에 "Upstash Redis가 연결되지 않았습니다" 라고 빨간 줄이 나옵니다.
+> 환경변수 이름은 `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` 또는 `KV_REST_API_URL`/`KV_REST_API_TOKEN` 둘 다 인식합니다.
+
+### 동작 방식
+Vercel은 실시간 연결(WebSocket)을 유지할 수 없어서, 큰 화면과 휴대폰이 **1초마다** 서버에 상태를 물어봅니다.
+문제마다 3·2·1 준비 시간이 있고, 답한 시간은 서버 시계로 재기 때문에 휴대폰마다 시간 차이가 없습니다.
+Upstash 무료 플랜(월 50만 회 요청)으로 50명이 10문제 게임을 여러 번 할 수 있습니다.
+
+## Render 또는 내 컴퓨터에서 실행 (선택)
+Redis 없이 메모리로 돌아갑니다.
+```
+npm install
+npm start   # http://localhost:3000
+```
+Render: New → Blueprint → 이 저장소 선택 (`render.yaml` 사용)
 
 ## 문제(찬송가) 추가·수정
 `data/hymns.js` 파일을 고치면 됩니다.
@@ -33,9 +46,3 @@ Vercel은 실시간 서버를 계속 켜 둘 수 없어서 **게임 서버는 Re
 - 오답 보기 제목은 `extraTitles` 에 추가
 
 문제당 제한 시간은 환경변수 `TIME_LIMIT`(기본 20초)로 바꿀 수 있습니다.
-
-## 내 컴퓨터에서 실행
-```
-npm install
-npm start   # http://localhost:3000
-```
