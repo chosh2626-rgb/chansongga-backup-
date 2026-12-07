@@ -22,8 +22,9 @@
 3. **Deployments** 탭 → 가장 최근 배포의 ⋯ → **Redeploy** (환경변수가 적용되도록)
 4. `https://프로젝트이름.vercel.app` 을 큰 화면에서 열면 끝!
 
-> Redis 연결을 빼먹으면 큰 화면 위쪽에 "Upstash Redis가 연결되지 않았습니다" 라고 빨간 줄이 나옵니다.
-> 환경변수 이름은 `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` 또는 `KV_REST_API_URL`/`KV_REST_API_TOKEN` 둘 다 인식합니다.
+> Redis 연결을 빼먹으면 큰 화면 위쪽에 "Redis 저장소가 연결되지 않았습니다" 라고 빨간 줄이 나옵니다.
+> Upstash(`UPSTASH_REDIS_REST_URL`, `KV_REST_API_URL`, 접두어 붙은 이름 포함)와 일반 Redis(`REDIS_URL`, Redis Cloud 등) 모두 인식합니다.
+> **연결한 뒤에는 꼭 Redeploy** 해야 적용됩니다.
 
 ### 동작 방식
 Vercel은 실시간 연결(WebSocket)을 유지할 수 없어서, 큰 화면과 휴대폰이 **1초마다** 서버에 상태를 물어봅니다.
